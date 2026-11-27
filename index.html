@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
   <title>CUSTOMER CARE — Главная</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,9 +15,14 @@
       padding: 0;
     }
 
+    html, body {
+      background: transparent;
+      background-color: transparent;
+      color-scheme: light dark;
+    }
+
     body {
       font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: #FFFFFF;
       padding: 18px 20px 36px;
       color: #1F2429;
     }
@@ -26,7 +32,7 @@
       margin: 0 auto;
     }
 
-    /* Симметричная шапка без чёрной плашки */
+    /* Симметричная шапка без плашки */
     .hero-header {
       display: grid;
       grid-template-columns: 1fr auto 1fr;
@@ -53,7 +59,7 @@
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       filter: drop-shadow(0px 2px 0px #4A2E00)
-              drop-shadow(0px 4px 7px rgba(55, 34, 0, 0.35));
+              drop-shadow(0px 4px 7px rgba(0, 0, 0, 0.45));
       user-select: none;
     }
 
@@ -85,14 +91,14 @@
     }
 
     .coin-scene:hover .coin-card {
-      filter: drop-shadow(0 14px 24px rgba(60, 40, 5, 0.32));
+      filter: drop-shadow(0 14px 24px rgba(0, 0, 0, 0.4));
     }
 
     .coin-card.is-flipped {
       transform: rotateY(180deg);
     }
 
-.coin-face {
+    .coin-face {
       position: absolute;
       inset: 0;
       width: 100%;
@@ -105,7 +111,6 @@
       justify-content: center;
     }
 
-    /* Лицевая сторона: тень ложится строго по контуру самой монеты */
     .coin-front {
       background: transparent;
     }
@@ -117,10 +122,9 @@
       display: block;
       pointer-events: none;
       transform: scale(1.07);
-      filter: drop-shadow(0 10px 18px rgba(30, 22, 5, 0.32));
+      filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.38));
     }
 
-    /* Обратная сторона: с тенью на самом круге */
     .coin-back {
       transform: rotateY(180deg);
       background:
@@ -130,7 +134,7 @@
       border: 4px solid #D8DEE6;
       box-shadow:
         0 0 0 2px #5B616A,
-        0 10px 22px rgba(30, 22, 5, 0.32),
+        0 10px 22px rgba(0, 0, 0, 0.4),
         inset 0 0 0 5px #9FA6B0,
         inset 0 0 0 7px #4A5058,
         inset 0 4px 12px rgba(0, 0, 0, 0.45);
@@ -139,7 +143,6 @@
       overflow: hidden;
     }
 
-    /* Текстура металла на серебряной стороне */
     .coin-back::before {
       content: "";
       position: absolute;
@@ -151,7 +154,6 @@
       background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='silverNoise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.95' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23silverNoise)'/%3E%3C/svg%3E");
     }
 
-    /* Золотая отлитая надпись WORK 4 FUN на реверсе */
     .coin-back-text {
       position: relative;
       z-index: 1;
@@ -188,7 +190,7 @@
       gap: 16px;
     }
 
-    /* Кнопки с точной текстурой античного золота и серебряно-тёмным кантом монеты */
+    /* Кнопки с текстурой античного золота и адаптивным кантом */
     .menu-card {
       position: relative;
       display: flex;
@@ -198,23 +200,20 @@
       padding: 26px 32px;
       border-radius: 14px;
       overflow: hidden;
-      /* Белая внешняя рамка + внутренний серебристо-тёмный ободок в стиль щита монеты */
-      border: 2px solid #FFFFFF;
+      border: 2px solid rgba(216, 222, 230, 0.45);
       background:
         radial-gradient(ellipse at 18% 20%, rgba(255, 232, 130, 0.45) 0%, transparent 50%),
         radial-gradient(ellipse at 82% 85%, rgba(82, 48, 0, 0.55) 0%, transparent 58%),
         radial-gradient(circle at 50% 50%, #D99B1E 0%, #B87B0E 65%, #8A5604 100%);
       box-shadow:
-        0 6px 18px rgba(95, 60, 4, 0.24),
-        0 0 0 1px #D5DAE0,
-        inset 0 0 0 2px #C8CFD8,
+        0 6px 18px rgba(0, 0, 0, 0.28),
+        inset 0 0 0 2px rgba(200, 207, 216, 0.85),
         inset 0 0 0 3px #4D3508,
         inset 0 3px 10px rgba(255, 240, 175, 0.45),
         inset 0 -4px 12px rgba(55, 32, 0, 0.55);
       transition: transform 0.22s ease, box-shadow 0.22s ease, filter 0.22s ease;
     }
 
-    /* Двухслойная зернистая текстура чеканного металла (как поле монеты) */
     .menu-card::before {
       content: "";
       position: absolute;
@@ -225,7 +224,6 @@
       background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='coinGrain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23coinGrain)'/%3E%3C/svg%3E");
     }
 
-    /* Лёгкие потёртости и патина металла */
     .menu-card::after {
       content: "";
       position: absolute;
@@ -240,7 +238,7 @@
       transform: translateY(-2px);
       filter: brightness(1.05);
       box-shadow:
-        0 10px 26px rgba(95, 60, 4, 0.34),
+        0 10px 26px rgba(0, 0, 0, 0.38),
         0 0 0 1px #B9922B,
         inset 0 0 0 2px #E2E7EE,
         inset 0 0 0 3px #4D3508,
@@ -311,18 +309,15 @@
 <body>
 
   <div class="container">
-    <!-- Шапка: CUSTOMER | Интерактивная 3D-монета | CARE -->
     <header class="hero-header">
       <div class="hero-word left">CUSTOMER</div>
 
       <div class="coin-scene" id="coinFlip" title="Нажмите, чтобы перевернуть монету">
         <div class="coin-card" id="coinCard">
-          <!-- Лицевая сторона: твой PNG из репозитория GitHub -->
           <div class="coin-face coin-front">
             <img src="cc-logo.png" alt="CUSTOMER CARE" onerror="this.onerror=null; this.src='https://wiki.yandex.ru/homepage/.files/cc-1.png'; this.style.borderRadius='50%';">
           </div>
 
-          <!-- Обратная сторона: серебро + литое золото WORK 4 FUN -->
           <div class="coin-face coin-back">
             <div class="coin-back-text">
               WORK
@@ -336,7 +331,6 @@
       <div class="hero-word right">CARE</div>
     </header>
 
-    <!-- Разделы меню -->
     <nav class="menu-list">
       <a href="https://wiki.yandex.ru/homepage/metodichki/" target="_top" class="menu-card">
         <div class="card-content">
