@@ -15,10 +15,16 @@
       padding: 0;
     }
 
-    html, body {
-      background: transparent;
+html, body {
       background-color: transparent;
       color-scheme: light dark;
+    }
+
+    /* Подстраиваем фон под тёмную тему Яндекс Вики */
+    @media (prefers-color-scheme: dark) {
+      html, body {
+        background-color: #2D2C33;
+      }
     }
 
     body {
